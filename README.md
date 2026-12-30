@@ -1,55 +1,92 @@
-# ![Level Atmosphere · LordRasier](media/banner.webp)
+# ![Level Atmosphere by LordRasier. The cube hero passes a windmill, a barn and a flock of chickens at harvest time.](media/banner.webp)
 
-<p align="center">
-  <a href="level-atmosphere.zip"><strong>Skill ZIP</strong></a> · <a href="CHANGELOG.md">v1.10.0</a> · <a href="#54-techniques">54 techniques</a> · <a href="skills/level-atmosphere/references/sources.md">122 references</a>
-</p>
+**Level Atmosphere** is a Codex skill for building and reviewing 2D and 3D game environments. Give it a place and a moment. It helps you show who works there, what just happened and what keeps moving when the player stops.
 
-<p align="center">
-  <a href="media/farm-3d-comparison.mp4"><img src="media/harvest-farm.webp" width="100%" alt="The cube crosses the same 3D farm. The left half shows the base layout. On the right, a working mill turns above a field of wheat."></a>
-</p>
+**[Install](#installation)** · [Prompts](#usage) · [54 techniques](#54-techniques) · [Mill Lights demo](demo/mill-lights.html)
 
-**Level Atmosphere** is a Codex skill for creating and reviewing **2D and 3D game environments**. Give it a place and a moment. It works out what belongs there, who uses it and what keeps happening when the player stops.
+## Showcase
 
-## What changes in the scene
+<a name="what-changes-in-the-scene"></a>
 
-[Watch the cube cross the divider with sound](media/farm-3d-comparison.mp4). The jump, path and camera stay the same. Hens peck at spilled grain beside the path. A gust travels through the wheat one row at a time.
+### Harvest farm · What changes along the same route?
 
-- **Start with a short brief.** A market at dawn suggests vendors unloading carts, half-open stalls and lanterns still burning. The skill infers these details from the setting.
-- **Give the place an identity.** Connect a landmark to the details around it. On the farm, the turning mill, loaded cart and loose grain all point to harvest time.
-- **Keep play readable.** Check foreground detail through the game camera so the player can still see the landing, the next turn and nearby hazards.
-- **Refine automatically.** The first pass improves composition and craftsmanship. The second adds routines, sound and signs of use. The skill then checks the revised scene in motion.
+[![The cube crosses a split-screen 3D farm. The left side shows the base layout, the right a working mill and wheat field.](media/harvest-farm.webp)](media/farm-3d-comparison.mp4)
 
-## Mill Lights
+[Watch the crossing with sound](media/farm-3d-comparison.mp4). Follow the cube through the divider. The jump, path and camera stay the same. On the right, hens peck at spilled grain and a gust runs through the wheat one row at a time. Watch the landing again to check that the crop leaves its edge visible.
 
-[![Two interpretations of a mill at blue hour. The same gray cube crosses the water in both scenes.](media/mill-lights.jpg)](demo/mill-lights.html)
+### Mill Lights
 
-Download [Mill Lights](demo/mill-lights.html) and open the HTML file offline in a WebGL 2 browser. Choose **2D** or **3D**, pause at **Jump** and select **B lighting**. Move **Local lights** to see which surfaces pick up the lantern light while the left view keeps only ambient light.
+[![Two views of a mill at blue hour with the gray cube crossing the water.](media/mill-lights.jpg)](demo/mill-lights.html)
 
-**A vs B** shows two independent takes on the same brief. A used 1.9 and B used the 1.10.0 release candidate. Each scene has its own models, placement and palette. Use the lighting controls within one scene to isolate the effect of the lamps.
+Save [Mill Lights](demo/mill-lights.html) and open it in a WebGL 2 browser. Choose **2D** or **3D**, pause at **Jump** and select **B lighting**. Move **Local lights** and watch which surfaces pick up lantern light. The left view keeps only ambient light.
 
-## Try it in your project
+**A vs B** compares two independent interpretations of the same brief. A used v1.9 and B used the v1.10.0 release candidate. Models, placement and palette differ. Use **B lighting** to isolate the lamps in one scene.
 
-Extract [level-atmosphere.zip](level-atmosphere.zip) into `~/.codex/skills/` and start a new Codex session. The [skill](skills/level-atmosphere/SKILL.md) works independently of Blender and the videos.
+## Features
 
-**Create a scene**
+| Design question | What the skill helps you do |
+| --- | --- |
+| Who was here? | Connect [objects and wear](skills/level-atmosphere/references/techniques-01-objects.md) to a specific activity, such as unloading a cart. |
+| What keeps moving? | Give [residents](skills/level-atmosphere/references/techniques-06-residents.md) routines and link a task to its [visible consequences](skills/level-atmosphere/references/techniques-08-processes.md). |
+| Can I still see the landing? | Review [depth and composition](skills/level-atmosphere/references/techniques-02-depth.md) from the gameplay camera during the jump. |
+| Which detail made the difference? | [Replay the same route](skills/level-atmosphere/references/validation.md) with one change and compare what the player sees or hears. |
 
-> Use $level-atmosphere to dress a medieval market at dawn, just before opening. Keep the existing paths, collisions and camera.
+For a whole scene, the skill first refines composition and materials, then adds activity, sound and traces of use. It checks the result in motion. For a focused edit, it isolates the requested change.
 
-**Adjust one layer**
+<a name="try-it-in-your-project"></a>
 
-> Use $level-atmosphere to make the dock lanterns light the planks at dusk. Keep the time of day, route, props and camera fixed. Compare the same moment with the lamps on and off.
+## Installation
 
-**Review a level**
+1. Extract [level-atmosphere.zip](level-atmosphere.zip) into `~/.codex/skills/`.
+2. Check that `~/.codex/skills/level-atmosphere/SKILL.md` exists alongside the `references` and `assets` folders.
+3. Start a new Codex session. The skill works independently of Blender and the videos.
 
-> Use $level-atmosphere to diagnose why this fishing port feels deserted during unloading. Suggest two changes I can test separately. Leave the scene untouched.
+## Usage
 
-## 54 techniques
+### Dress a scene
 
-[![A harvest farm and an evening plaza, each shown from a side view and in perspective](media/four-views.webp)](media/level-atmosphere.mp4)
+```text
+$level-atmosphere Dress this medieval market at dawn, just before opening.
+Keep the current paths, collisions and camera. Check the approach to
+the first stall and the turn into the square from the player's view.
+```
+
+**Expected result** · Half-open stalls and carts being unloaded suggest a market about to open. The first turn stays visible while the player moves.
+
+### Adjust one layer
+
+```text
+$level-atmosphere Make the dock lanterns light the planks at dusk.
+Keep the time of day, route, props and camera fixed. Compare the same
+moment with the lamps on and off.
+```
+
+**Expected result** · The comparison shows where each lamp lights the wood and whether the edge of the dock stays readable.
+
+### Review without editing
+
+```text
+$level-atmosphere Diagnose why this fishing port feels deserted during
+unloading. Suggest two changes I can test separately. Leave the scene
+untouched.
+```
+
+**Expected result** · The review separates what is visible from possible causes and gives you two independent tests.
+
+## Documentation
+
+[Skill entry](skills/level-atmosphere/SKILL.md) · [Review worksheet](skills/level-atmosphere/assets/worksheet.md) · [Research index with 122 links](skills/level-atmosphere/references/sources.md) · [Release notes for v1.10.0](CHANGELOG.md)
+
+### 54 techniques
+
+[![The same farm and evening plaza in side view and perspective.](media/four-views.webp)](media/level-atmosphere.mp4)
 
 [Watch all four scenes with sound](media/level-atmosphere.mp4) · 32 seconds
 
-Each technique includes a 2D example, a 3D example and a way to test one change at a time.
+Every technique includes a 2D example, a 3D example and a way to test one change at a time.
+
+<details>
+<summary><strong>Browse all nine technique families</strong></summary>
 
 | Explore | Look for |
 | --- | --- |
@@ -63,4 +100,15 @@ Each technique includes a 2D example, a 3D example and a way to test one change 
 | [49–51 · Linked processes](skills/level-atmosphere/references/techniques-08-processes.md) | One event setting another in motion |
 | [52–54 · Visual finish](skills/level-atmosphere/references/techniques-09-finish.md) | Ground detail, edges and material changes |
 
-[Research sources](skills/level-atmosphere/references/sources.md) · [Review worksheet](skills/level-atmosphere/assets/worksheet.md) · [Blender source and build guide](source/README.md) · [MIT license](LICENSE)
+</details>
+
+<details>
+<summary><strong>Rebuild the farm and plaza</strong></summary>
+
+The [Blender source and build guide](source/README.md) covers the eight scenes, their audio and the split-screen comparison. Use a scratch copy to avoid overwriting existing renders.
+
+</details>
+
+## License
+
+© 2026 **LordRasier** · [MIT License](LICENSE)
