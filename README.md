@@ -1,7 +1,7 @@
 # ![Level Atmosphere · LordRasier](media/banner.webp)
 
 <p align="center">
-  <a href="level-atmosphere.zip"><strong>Skill ZIP</strong></a> · <a href="#54-techniques">54 techniques</a> · <a href="skills/level-atmosphere/references/sources.md">122 references</a>
+  <a href="level-atmosphere.zip"><strong>Skill ZIP</strong></a> · <a href="CHANGELOG.md">v1.10.0</a> · <a href="#54-techniques">54 techniques</a> · <a href="skills/level-atmosphere/references/sources.md">122 references</a>
 </p>
 
 <p align="center">
@@ -19,6 +19,14 @@
 - **Keep play readable.** Check foreground detail through the game camera so the player can still see the landing, the next turn and nearby hazards.
 - **Refine automatically.** The first pass improves composition and craftsmanship. The second adds routines, sound and signs of use. The skill then checks the revised scene in motion.
 
+## Mill Lights
+
+[![Two interpretations of a mill at blue hour. The same gray cube crosses the water in both scenes.](media/mill-lights.jpg)](demo/mill-lights.html)
+
+Download [Mill Lights](demo/mill-lights.html) and open the HTML file offline in a WebGL 2 browser. Choose **2D** or **3D**, pause at **Jump** and select **B lighting**. Move **Local lights** to see which surfaces pick up the lantern light while the left view keeps only ambient light.
+
+**A vs B** shows two independent takes on the same brief. A used 1.9 and B used the 1.10.0 release candidate. Each scene has its own models, placement and palette. Use the lighting controls within one scene to isolate the effect of the lamps.
+
 ## Try it in your project
 
 Extract [level-atmosphere.zip](level-atmosphere.zip) into `~/.codex/skills/` and start a new Codex session. The [skill](skills/level-atmosphere/SKILL.md) works independently of Blender and the videos.
@@ -26,6 +34,10 @@ Extract [level-atmosphere.zip](level-atmosphere.zip) into `~/.codex/skills/` and
 **Create a scene**
 
 > Use $level-atmosphere to dress a medieval market at dawn, just before opening. Keep the existing paths, collisions and camera.
+
+**Adjust one layer**
+
+> Use $level-atmosphere to make the dock lanterns light the planks at dusk. Keep the time of day, route, props and camera fixed. Compare the same moment with the lamps on and off.
 
 **Review a level**
 
